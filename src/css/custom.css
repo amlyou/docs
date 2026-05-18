@@ -1,0 +1,189 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geologica:wght@400;500;600;700&display=swap');
+
+:root {
+  /* AML You brand green as primary */
+  --ifm-color-primary: #4E6649;
+  --ifm-color-primary-dark: #455b41;
+  --ifm-color-primary-darker: #41563d;
+  --ifm-color-primary-darkest: #354733;
+  --ifm-color-primary-light: #577151;
+  --ifm-color-primary-lighter: #5b7655;
+  --ifm-color-primary-lightest: #6a8864;
+
+  /* Brand accent colors */
+  --amly-purple: #6366f1;
+  --amly-green: #4E6649;
+  --amly-light-green: #86efac;
+  --amly-orange: #f59e0b;
+  --amly-blue: #8b5cf6;
+
+  --ifm-code-font-size: 95%;
+  --ifm-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --ifm-heading-font-family: 'Geologica', 'Inter', sans-serif;
+  --docusaurus-highlighted-code-line-bg: rgba(78, 102, 73, 0.1);
+
+  --ifm-border-radius: 6px;
+  --ifm-global-shadow-lw: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --ifm-global-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #86efac;
+  --ifm-color-primary-dark: #62e994;
+  --ifm-color-primary-darker: #50e688;
+  --ifm-color-primary-darkest: #1bdd65;
+  --ifm-color-primary-light: #aaf5c4;
+  --ifm-color-primary-lighter: #bcf7d0;
+  --ifm-color-primary-lightest: #e6fcee;
+
+  --ifm-background-color: #0a1628;
+  --ifm-background-surface-color: #1e293b;
+
+  --docusaurus-highlighted-code-line-bg: rgba(134, 239, 172, 0.15);
+}
+
+/* ── Hero ────────────────────────────────────────────── */
+
+.hero--primary {
+  background: linear-gradient(135deg, #4E6649 0%, #354733 40%, #1e293b 100%);
+  color: #f8fafc;
+}
+
+[data-theme='dark'] .hero--primary {
+  background: linear-gradient(135deg, #0f172a 0%, #1a3328 40%, #354733 100%);
+}
+
+.hero--primary .button--secondary {
+  background: white;
+  color: #354733;
+  font-weight: 600;
+  border: none;
+}
+
+.hero--primary .button--secondary:hover {
+  background: #f1f5f9;
+  color: #354733;
+}
+
+/* ── Navbar ──────────────────────────────────────────── */
+
+.navbar {
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme='dark'] .navbar {
+  background-color: rgba(15, 23, 42, 0.95);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.navbar__title {
+  font-family: 'Geologica', 'Inter', sans-serif;
+  font-weight: 600;
+}
+
+/* ── Sidebar ─────────────────────────────────────────── */
+
+.menu__link {
+  border-radius: 6px;
+  transition: background 0.15s ease;
+}
+
+.menu__link--active:not(.menu__link--sublist) {
+  border-left: 3px solid var(--ifm-color-primary);
+  font-weight: 600;
+}
+
+/* ── Doc page ────────────────────────────────────────── */
+
+.markdown h1 {
+  font-size: 2rem;
+  letter-spacing: -0.01em;
+}
+
+.markdown h2 {
+  margin-top: 2.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.markdown table {
+  font-size: 0.92rem;
+}
+
+.markdown table th {
+  background: var(--ifm-color-emphasis-100);
+}
+
+[data-theme='dark'] .markdown table th {
+  background: var(--ifm-color-emphasis-200);
+}
+
+/* ── Code blocks ─────────────────────────────────────── */
+
+.prism-code {
+  border-radius: 10px;
+}
+
+div[class^='codeBlockContainer'] {
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme='dark'] div[class^='codeBlockContainer'] {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+code {
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
+/* ── Admonitions ─────────────────────────────────────── */
+
+.alert {
+  border-radius: 10px;
+  border-left-width: 4px;
+}
+
+.alert--danger {
+  border-left-color: #ef4444;
+}
+
+.alert--info {
+  border-left-color: var(--amly-blue);
+}
+
+.alert--warning {
+  border-left-color: var(--amly-orange);
+}
+
+.alert--tip {
+  border-left-color: var(--amly-light-green);
+}
+
+/* ── Footer ──────────────────────────────────────────── */
+
+.footer--dark {
+  background-color: #0f172a;
+}
+
+.footer__title {
+  font-family: 'Geologica', 'Inter', sans-serif;
+}
+
+/* ── Misc polish ─────────────────────────────────────── */
+
+.pagination-nav__link {
+  border-radius: 10px;
+  transition: border-color 0.15s ease;
+}
+
+.pagination-nav__link:hover {
+  border-color: var(--ifm-color-primary);
+}
+
+.table-of-contents__link--active {
+  font-weight: 600;
+}
