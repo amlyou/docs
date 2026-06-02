@@ -20,6 +20,10 @@ Request → Freeze tokens → Run analysis → Spend or Unfreeze
 
 This ensures you're never charged for failed operations.
 
+:::tip Avoiding double charges on retry
+If your client may retry a billable request (network timeout, crash recovery, webhook replay), send an `Idempotency-Key` header. Replays with the same key return the original job without re-freezing tokens. See [Idempotency](./idempotency).
+:::
+
 ## Token Consumption
 
 | Operation | Tokens |

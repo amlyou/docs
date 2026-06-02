@@ -14,6 +14,7 @@ const sidebars: SidebarsConfig = {
       ],
     },
     'rate-limits',
+    'idempotency',
     'errors',
     'billing',
     'sdks',

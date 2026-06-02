@@ -37,10 +37,17 @@ GET /api/analysis/{wallet}
 
 **Supported networks:** `ethereum`, `polygon`, `bnb`, `arbitrum`, `base`, `tron`
 
+**Optional headers:**
+
+| Header | Description |
+|--------|-------------|
+| `Idempotency-Key` | Opaque string. Replays with the same key return the original `jobId` without re-charging. See [Idempotency](../idempotency). |
+
 **Example:**
 
 ```bash
 curl -H "X-API-Key: ak_live_your_key_here" \
+  -H "Idempotency-Key: 7b4d8e2c-1a3f-4f1e-9b6a-5d0e8c2a7b91" \
   "https://mvp.amlyou.com/api/analysis/0x742d35Cc6634C0532925a3b844Bc9e7595f2bD18?networks=ethereum,polygon&depth=2"
 ```
 
@@ -49,9 +56,11 @@ curl -H "X-API-Key: ak_live_your_key_here" \
 ```json
 {
   "jobId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-  "status": "pending"
+  "status": "queued"
 }
 ```
+
+When a retry hits an existing `Idempotency-Key`, the response is `200 OK` with the original `jobId` and `"status": "duplicate"` — no new work is enqueued and no tokens are frozen.
 
 Use the returned `jobId` to poll for results via [Get Job Status](#get-job-status).
 
